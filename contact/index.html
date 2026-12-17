@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/styles.css?v=20261118">
+<link rel="stylesheet" href="/styles.css?v=20261216">
 <link rel="canonical" href="https://bearbinsutah.com/contact/">
 <meta name="theme-color" content="#0e1114">
 <meta name="robots" content="index,follow">
@@ -191,6 +191,16 @@ End Google Tag Manager (noscript) -->
         </fieldset>
         <p class="sizehelp">Not sure? <button type="button" class="linkbtn" data-finder-open="form">Answer 3 quick questions</button> and we'll pick the size.</p>
 
+        <p class="field" data-only="business">
+          <label for="f-standing">How often will you need a bin? <span class="opt">optional</span></label>
+          <select id="f-standing" name="standing">
+            <option value="">Choose one…</option>
+            <option>One bin, one time</option>
+            <option>A few swaps on one job</option>
+            <option>Standing rotation</option>
+          </select>
+        </p>
+
         <button type="button" class="linkbtn more-toggle" data-more aria-expanded="false" aria-controls="moreFields">+ Add details <span class="opt">optional</span></button>
         <div class="more" id="moreFields" hidden>
           <div class="fgrid">
@@ -223,15 +233,6 @@ End Google Tag Manager (noscript) -->
               <input id="f-date" name="date" type="date">
             </p>
           </div>
-          <p class="field" data-only="business">
-            <label for="f-standing">How often <span class="opt">optional</span></label>
-            <select id="f-standing" name="standing">
-              <option value="">Choose one…</option>
-              <option>One bin, one time</option>
-              <option>A few swaps on one job</option>
-              <option>Standing rotation</option>
-            </select>
-          </p>
           <p class="field">
             <label for="f-notes">What's going in it? <span class="opt">optional</span></label>
             <textarea id="f-notes" name="notes" rows="3" placeholder="Framing scrap, shingles, concrete, mixed demo. Helps us size it and quote the weight."></textarea>
@@ -392,7 +393,7 @@ End Google Tag Manager (noscript) -->
 }
 </script>
 
-<script src="/main.js?v=20261008"></script>
+<script src="/main.js?v=20261216"></script>
 <script src="/finder.js?v=20261008"></script>
 </body>
 </html>

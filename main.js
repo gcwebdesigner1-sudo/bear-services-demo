@@ -69,7 +69,7 @@
     var sec = a.closest('section,header,footer,.callbar,.req__out');
     track('contact_click', {
       method: a.getAttribute('href').indexOf('tel:') === 0 ? 'call' : 'text',
-      placement: sec ? (sec.id || sec.className.split(' ')[0]) : 'page'
+      placement: a.getAttribute('data-placement') || (sec ? (sec.id || sec.className.split(' ')[0]) : 'page')
     });
   });
 
@@ -211,11 +211,50 @@
   var OFFER_AMOUNT = '$50';
   var OFFER_CODE = 'BEAR50';
 
+  // Keep only known page names and channel labels. Never copy arbitrary URLs,
+  // search terms or referral parameters into the quote or account notification.
+  function visitContext() {
+    var key = 'bear.entry.v1', time = Date.now(), last = null, source = '';
+    var pages = ['/', '/contractors/', '/contact/', '/commercial-dumpster-service/', '/construction-dumpster-service/',
+      '/dumpster-rental-orem-ut/', '/dumpster-sizes/', '/residential-dumpster-rental/', '/dumpster-permits-utah-county/'];
+    var tags = ['crew_card', 'facebook_page', 'facebook_group', 'google_profile'];
+    var entry = location.pathname.replace(/index\.html$/, '');
+    if (pages.indexOf(entry) < 0) {
+      entry = /^\/dumpster-rental-/.test(entry) ? 'Other city page' : 'Other Bear page';
+    }
+    try {
+      var tag = new URLSearchParams(location.search).get('utm_source');
+      if (tags.indexOf(tag) >= 0) source = tag;
+    } catch (e) {}
+    var host = '';
+    try { if (document.referrer) host = new URL(document.referrer).hostname; } catch (e) {}
+    if (!source && host && host !== location.hostname && !/(^|\.)bearbinsutah\.com$/.test(host)) {
+      source = 'Other referral';
+      if (/(^|\.)google\.com$/.test(host)) source = 'Google';
+      if (/(^|\.)bing\.com$/.test(host)) source = 'Bing';
+      if (/(^|\.)facebook\.com$/.test(host)) source = 'Facebook';
+      if (/(^|\.)(dunnrecycling|dunnutah)\.com$/.test(host)) source = 'Dunn';
+    }
+    try { last = JSON.parse(sessionStorage.getItem(key)); } catch (e) {}
+    var visit = { entry: entry, source: source || 'Unknown', time: time };
+    if (!source && last && typeof last.time === 'number' && last.time <= time && time - last.time < 30 * 60 * 1000 &&
+        pages.concat(['Other city page', 'Other Bear page']).indexOf(last.entry) >= 0 &&
+        tags.concat(['Unknown', 'Other referral', 'Google', 'Bing', 'Facebook', 'Dunn']).indexOf(last.source) >= 0) {
+      visit = { entry: last.entry, source: last.source, time: time };
+    }
+    try { sessionStorage.setItem(key, JSON.stringify(visit)); } catch (e) {}
+    return visit;
+  }
+  var visit = visitContext();
   function postLead(fields) {
     if (!window.fetch || !LEAD_ENDPOINT) { return Promise.reject(new Error('no endpoint')); }
     fields._captcha = 'false';
     fields._template = 'table';
     fields.page = location.pathname;
+    if (fields.customer || fields.business) {
+      fields.entry_page = visit.entry;
+      fields.visit_source = visit.source;
+    }
     return fetch(LEAD_ENDPOINT, {
       method: 'POST',
       headers: { 'Accept': 'application/json', 'Content-Type': 'application/json' },
@@ -503,7 +542,7 @@
     });
   }
 
-  /* ── optional details live behind a link so the form starts at four fields ── */
+  /* ── more optional details ── */
   function openMore() {
     var box = document.getElementById('moreFields');
     var b = document.querySelector('[data-more]');
@@ -573,10 +612,18 @@
         return;
       }
       flag(emailEl, false);
-      if (kind === 'account' && !fields.business) {
-        flag(f.querySelector('[name="business"]'), true);
-        if (errEl) { errEl.textContent = 'Still need the business name.'; errEl.hidden = false; }
-        return;
+      if (kind === 'account') {
+        var required = ['business', 'contact', 'phone'];
+        var prompts = ['the business name', 'your name', 'a phone number'];
+        for (var i = 0; i < required.length; i++) {
+          var input = f.elements[required[i]];
+          flag(input, !fields[required[i]]);
+          if (!fields[required[i]]) {
+            if (errEl) { errEl.textContent = 'Still need ' + prompts[i] + '.'; errEl.hidden = false; }
+            input.focus();
+            return;
+          }
+        }
       }
       if (errEl) { errEl.hidden = true; }
       fields._replyto = fields.email;

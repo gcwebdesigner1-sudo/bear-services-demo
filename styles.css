@@ -656,6 +656,15 @@ dd{margin:0}
 /* page head buttons (contractors page) */
 .ph .ctas{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-top:24px}
 .ph .ctas .btn{width:auto}
+.ph .crew-hint{margin:16px auto 0;color:var(--slate);font-size:15px;line-height:1.5;max-width:38em}
+.ph .crew-account{display:inline-flex;align-items:center;min-height:44px;font-size:15px;font-weight:700;
+  color:var(--red-d);text-underline-offset:4px}
+.ph .crew-links .btn--red{background-color:var(--red-d)}
+.ph .crew-links .btn--red:hover{background-color:var(--ink)}
+@media(max-width:560px){
+  .ph .crew-links{margin:20px auto 0;max-width:340px;gap:8px}
+  .ph .crew-links .btn{width:100%;padding:12px 10px;font-size:15px;white-space:normal}
+}
 
 .chk[hidden],.sec[hidden]{display:none}
 
