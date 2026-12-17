@@ -7,7 +7,16 @@
 <link rel="canonical" href="https://bearbinsutah.com/">
 <meta http-equiv="refresh" content="0; url=https://bearbinsutah.com/">
 <meta name="theme-color" content="#0e1114">
-<script>location.replace('https://bearbinsutah.com/');</script>
+<script>
+// The next page only sees this redirect as its referrer. Keep the known
+// channel for the first visible page without carrying over query strings.
+try {
+  if (document.referrer && /(^|\.)(dunnrecycling|dunnutah)\.com$/.test(new URL(document.referrer).hostname)) {
+    sessionStorage.setItem('bear.entry.v1', JSON.stringify({entry: '/', source: 'Dunn', time: Date.now()}));
+  }
+} catch (e) {}
+location.replace('https://bearbinsutah.com/');
+</script>
 </head>
 <body>
 <main style="max-width:32rem;margin:4rem auto;padding:0 1.25rem;text-align:center;font-family:system-ui,sans-serif">
