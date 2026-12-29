@@ -589,6 +589,9 @@ dd{margin:0}
 .prose a.btn--red{color:#fff}
 .prose+.prose{margin-top:44px}
 .prose .cards{margin:8px 0 22px}
+.shot{max-width:604px;margin:6px 0 30px}
+.shot img{display:block;width:100%;height:auto;border-radius:var(--r-lg)}
+.shot figcaption{margin-top:9px;font-size:14.5px;color:var(--slate)}
 .sec--tight{padding:clamp(40px,6vw,64px) 0}
 .map{max-width:900px;margin:28px auto 0;border-radius:var(--r-lg);overflow:hidden;border:1px solid var(--line);box-shadow:var(--sh-2)}
 .map iframe{display:block;width:100%;height:360px;border:0}
